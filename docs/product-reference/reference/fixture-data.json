@@ -1,0 +1,478 @@
+{
+  "roles": [
+    "Developer",
+    "Code Reviewer",
+    "QA Tester",
+    "UAT Tester",
+    "Release Manager"
+  ],
+  "stages": [
+    "Assigned",
+    "In Development",
+    "In Code Review",
+    "Review Approved",
+    "Ready for QA",
+    "QA Passed",
+    "Ready for UAT",
+    "Ready for Release",
+    "Scheduled for Release",
+    "Released",
+    "Done"
+  ],
+  "issueTypes": [
+    "Story",
+    "Bug",
+    "Task",
+    "Tech Debt"
+  ],
+  "jiraFields": [
+    {
+      "key": "description",
+      "label": "Description",
+      "kind": "textarea",
+      "hint": "Context, problem, and proposed outcome"
+    },
+    {
+      "key": "criteria",
+      "label": "Acceptance criteria",
+      "kind": "textarea",
+      "hint": "One measurable criterion per line"
+    },
+    {
+      "key": "priority",
+      "label": "Priority",
+      "kind": "priority",
+      "hint": "Defaults to the project profile"
+    },
+    {
+      "key": "points",
+      "label": "Story points",
+      "kind": "number",
+      "hint": "Non-negative estimate"
+    },
+    {
+      "key": "epic",
+      "label": "Epic",
+      "kind": "text",
+      "hint": "Epic name or Jira key"
+    },
+    {
+      "key": "labels",
+      "label": "Labels",
+      "kind": "text",
+      "hint": "Comma-separated labels"
+    },
+    {
+      "key": "dep",
+      "label": "Depends on",
+      "kind": "dependency",
+      "hint": "Link an active work item"
+    },
+    {
+      "key": "files",
+      "label": "Planned metadata",
+      "kind": "textarea",
+      "hint": "One metadata component per line"
+    },
+    {
+      "key": "repro",
+      "label": "Steps to reproduce",
+      "kind": "textarea",
+      "hint": "Describe how to reproduce the issue"
+    },
+    {
+      "key": "expected",
+      "label": "Expected behavior",
+      "kind": "textarea",
+      "hint": "Describe the expected result"
+    },
+    {
+      "key": "actual",
+      "label": "Actual behavior",
+      "kind": "textarea",
+      "hint": "Describe what actually happened"
+    }
+  ],
+  "initialState": {
+    "jiraConfig": {
+      "defaultType": "Story",
+      "profiles": {
+        "Story": {
+          "enabled": true,
+          "priority": "Medium",
+          "readiness": "Refinement",
+          "template": "",
+          "fields": {
+            "description": "Required",
+            "criteria": "Required",
+            "priority": "Required",
+            "points": "Optional",
+            "epic": "Optional",
+            "labels": "Optional",
+            "dep": "Optional",
+            "files": "Optional",
+            "repro": "Hidden",
+            "expected": "Hidden",
+            "actual": "Hidden"
+          }
+        },
+        "Bug": {
+          "enabled": true,
+          "priority": "High",
+          "readiness": "Ready",
+          "template": "",
+          "fields": {
+            "description": "Required",
+            "criteria": "Optional",
+            "priority": "Required",
+            "points": "Optional",
+            "epic": "Optional",
+            "labels": "Optional",
+            "dep": "Optional",
+            "files": "Optional",
+            "repro": "Required",
+            "expected": "Required",
+            "actual": "Required"
+          }
+        },
+        "Task": {
+          "enabled": true,
+          "priority": "Medium",
+          "readiness": "Ready",
+          "template": "",
+          "fields": {
+            "description": "Required",
+            "criteria": "Optional",
+            "priority": "Required",
+            "points": "Optional",
+            "epic": "Optional",
+            "labels": "Optional",
+            "dep": "Optional",
+            "files": "Optional",
+            "repro": "Hidden",
+            "expected": "Hidden",
+            "actual": "Hidden"
+          }
+        },
+        "Tech Debt": {
+          "enabled": true,
+          "priority": "Medium",
+          "readiness": "Ready",
+          "template": "",
+          "fields": {
+            "description": "Required",
+            "criteria": "Optional",
+            "priority": "Required",
+            "points": "Optional",
+            "epic": "Optional",
+            "labels": "Optional",
+            "dep": "Optional",
+            "files": "Optional",
+            "repro": "Hidden",
+            "expected": "Hidden",
+            "actual": "Hidden"
+          }
+        }
+      }
+    },
+    "nextIssueNumber": 136,
+    "backlog": [
+      {
+        "id": "SF-129",
+        "title": "Add account duplicate prevention",
+        "type": "Story",
+        "priority": "High",
+        "points": 5,
+        "epic": "Data quality",
+        "readiness": "Ready",
+        "dep": null,
+        "files": [
+          "AccountDomain.cls",
+          "AccountDomainTest.cls",
+          "Account.Duplicate_Status__c.field-meta.xml"
+        ],
+        "desc": "Prevent duplicate account creation using normalized company identifiers while preserving the existing onboarding process.",
+        "criteria": [
+          "Duplicate accounts are prevented or routed for review.",
+          "Existing valid accounts can be created and updated.",
+          "Bulk scenarios and boundary cases are covered by tests."
+        ]
+      },
+      {
+        "id": "SF-130",
+        "title": "Resolve intermittent contact sync failures",
+        "type": "Bug",
+        "priority": "High",
+        "points": 3,
+        "epic": "Integration reliability",
+        "readiness": "Ready",
+        "dep": null,
+        "files": [
+          "ContactIntegrationService.cls",
+          "ContactIntegrationServiceTest.cls"
+        ],
+        "desc": "Investigate intermittent synchronization failures and implement retry handling without creating duplicate contact records.",
+        "criteria": [
+          "Failed synchronization attempts are logged.",
+          "Transient failures are retried without duplication.",
+          "Regression tests cover success and failure paths."
+        ]
+      },
+      {
+        "id": "SF-131",
+        "title": "Add customer onboarding progress indicator",
+        "type": "Story",
+        "priority": "Medium",
+        "points": 5,
+        "epic": "Customer onboarding",
+        "readiness": "Ready",
+        "dep": null,
+        "files": [
+          "onboardingProgress.js",
+          "onboardingProgress.html",
+          "onboardingProgress.js-meta.xml"
+        ],
+        "desc": "Add a reusable Lightning web component that shows onboarding progress and next required actions.",
+        "criteria": [
+          "Progress reflects the current onboarding stage.",
+          "Component respects user access to related records.",
+          "Jest tests cover loading and completed states."
+        ]
+      },
+      {
+        "id": "SF-132",
+        "title": "Improve integration error logging",
+        "type": "Task",
+        "priority": "Medium",
+        "points": 3,
+        "epic": "Integration reliability",
+        "readiness": "Ready",
+        "dep": null,
+        "files": [
+          "IntegrationLoggingUtil.cls",
+          "IntegrationLoggingUtilTest.cls"
+        ],
+        "desc": "Standardize integration error reporting using Nebula Logger and correlate failures to integration requests.",
+        "criteria": [
+          "Errors include a safe correlation identifier.",
+          "Sensitive values are excluded from log messages.",
+          "Tests verify success and exception paths."
+        ]
+      },
+      {
+        "id": "SF-133",
+        "title": "Refactor case assignment selectors",
+        "type": "Tech Debt",
+        "priority": "Low",
+        "points": 3,
+        "epic": "Platform maintainability",
+        "readiness": "Ready",
+        "dep": null,
+        "files": [
+          "CasesSelector.cls",
+          "CasesSelectorTest.cls"
+        ],
+        "desc": "Consolidate duplicated case query logic into the existing fflib selector and preserve callers’ behavior.",
+        "criteria": [
+          "Repeated queries use the shared selector.",
+          "Existing routing behavior remains unchanged.",
+          "Selector integration tests pass."
+        ]
+      },
+      {
+        "id": "SF-134",
+        "title": "Design new account approval workflow",
+        "type": "Story",
+        "priority": "Medium",
+        "points": 8,
+        "epic": "Customer onboarding",
+        "readiness": "Refinement",
+        "dep": null,
+        "files": [
+          "AccountApproval.flow-meta.xml"
+        ],
+        "desc": "Refine the proposed approval process with the business product owner before implementation.",
+        "criteria": [
+          "Business approval paths are documented.",
+          "Acceptance criteria are approved by the product owner."
+        ]
+      },
+      {
+        "id": "SF-135",
+        "title": "Expand opportunity validation rules",
+        "type": "Story",
+        "priority": "High",
+        "points": 5,
+        "epic": "Opportunity automation",
+        "readiness": "Blocked",
+        "dep": "SF-126",
+        "files": [
+          "Opportunity.Stage_Validation.validationRule-meta.xml"
+        ],
+        "desc": "Expand opportunity stage validation once the existing automation regression is resolved.",
+        "criteria": [
+          "The prerequisite automation fix is verified.",
+          "Validation rules are reviewed and tested."
+        ]
+      }
+    ],
+    "tickets": [
+      {
+        "id": "SF-124",
+        "title": "Implement account validation",
+        "type": "Story",
+        "priority": "High",
+        "owner": "Austin Barthel",
+        "initials": "AB",
+        "stage": 0,
+        "dep": null,
+        "files": [
+          "AccountService.cls",
+          "AccountServiceTest.cls",
+          "Account.Validation_Status__c.field-meta.xml"
+        ],
+        "desc": "Validate account records before they are submitted for approval. Surface actionable errors and set the validation status consistently.",
+        "criteria": [
+          "Invalid accounts present a clear validation message.",
+          "Valid accounts can be submitted for approval.",
+          "Automated tests cover positive and negative paths."
+        ]
+      },
+      {
+        "id": "SF-125",
+        "title": "Update contact integration",
+        "type": "Story",
+        "priority": "Medium",
+        "owner": "Austin Barthel",
+        "initials": "AB",
+        "stage": 1,
+        "dep": "SF-124",
+        "files": [
+          "ContactIntegrationService.cls",
+          "ContactIntegrationServiceTest.cls",
+          "Integration_User.permissionset-meta.xml"
+        ],
+        "desc": "Update the outbound contact integration to use the new account validation status and preserve existing field mappings.",
+        "criteria": [
+          "Contact updates sync successfully.",
+          "New account validation status is included.",
+          "Integration errors are recorded and retried appropriately."
+        ]
+      },
+      {
+        "id": "SF-126",
+        "title": "Fix opportunity automation",
+        "type": "Bug",
+        "priority": "High",
+        "owner": "Maya Chen",
+        "initials": "MC",
+        "stage": 4,
+        "failed": "QA",
+        "dep": null,
+        "files": [
+          "OpportunityTriggerHandler.cls",
+          "OpportunityServiceTest.cls"
+        ],
+        "desc": "Correct inconsistent opportunity stage automation.",
+        "criteria": [
+          "Stage transitions are correct.",
+          "Bulk updates remain successful."
+        ]
+      },
+      {
+        "id": "SF-127",
+        "title": "Update integration permissions",
+        "type": "Story",
+        "priority": "Medium",
+        "owner": "Jordan Lee",
+        "initials": "JL",
+        "stage": 5,
+        "dep": null,
+        "files": [
+          "Integration_User.permissionset-meta.xml"
+        ],
+        "desc": "Grant required access to the integration user.",
+        "criteria": [
+          "Required fields are accessible.",
+          "Existing permissions are retained."
+        ]
+      },
+      {
+        "id": "SF-128",
+        "title": "Improve case assignment",
+        "type": "Story",
+        "priority": "Low",
+        "owner": "Maya Chen",
+        "initials": "MC",
+        "stage": 3,
+        "blocked": true,
+        "dep": "SF-126",
+        "files": [
+          "CaseAssignment.flow-meta.xml"
+        ],
+        "desc": "Improve assignment routing across support queues.",
+        "criteria": [
+          "Cases route to the correct queue."
+        ]
+      }
+    ],
+    "role": "Developer",
+    "activity": [
+      {
+        "title": "SF-126 failed QA testing",
+        "detail": "Maya Chen · QA evidence recorded",
+        "type": "alert",
+        "color": "amber",
+        "time": "Today, 9:41 AM"
+      },
+      {
+        "title": "SF-127 passed QA",
+        "detail": "Jordan Lee · Ready for promotion",
+        "type": "test",
+        "color": "green",
+        "time": "Today, 9:12 AM"
+      },
+      {
+        "title": "SF-124 assigned to Austin",
+        "detail": "Jira · CRM Delivery",
+        "type": "ticket",
+        "color": "blue",
+        "time": "Today, 8:45 AM"
+      }
+    ],
+    "deployments": [
+      {
+        "id": "DEP-0086",
+        "env": "QA",
+        "scope": [
+          "SF-127"
+        ],
+        "result": "Succeeded",
+        "rev": "c8a2f41",
+        "time": "Today, 8:30 AM"
+      },
+      {
+        "id": "DEP-0085",
+        "env": "QA",
+        "scope": [
+          "SF-126"
+        ],
+        "result": "Succeeded",
+        "rev": "d9e3b22",
+        "time": "Yesterday"
+      },
+      {
+        "id": "DEP-0084",
+        "env": "Production",
+        "scope": [
+          "SF-118"
+        ],
+        "result": "Succeeded",
+        "rev": "f31d890",
+        "time": "Dec 15"
+      }
+    ],
+    "promotion": null,
+    "release": null
+  }
+}

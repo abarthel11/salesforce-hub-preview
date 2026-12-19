@@ -1,0 +1,27 @@
+{
+  "reference": "Salesforce_Hub_Mockup.html",
+  "revision": 2,
+  "sha256": "a278fef06035e11441c993fd6191f4d8355baf457470481e4e3fbba46388818f",
+  "sourceBytes": 116224,
+  "inventoryAnchors": 502,
+  "inventoryCategories": {
+    "state-definition": 10,
+    "html-button": 13,
+    "toast": 37,
+    "btn": 90,
+    "html-select": 15,
+    "pill": 54,
+    "html-table": 7,
+    "html-th": 35,
+    "heading": 13,
+    "html-input": 23,
+    "notice": 35,
+    "kv": 73,
+    "check": 34,
+    "modal": 23,
+    "html-label": 31,
+    "html-textarea": 6,
+    "disabledBtn": 3
+  },
+  "individualPrompts": 17
+}
