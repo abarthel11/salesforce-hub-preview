@@ -1,5 +1,5 @@
 # Salesforce Hub — implementation prompt playbook
-**Reference:** Salesforce Hub interactive prototype, revision 2, December 19, 2026  
+**Reference:** Salesforce Hub interactive prototype, revision 3 (dark slate theme), December 19, 2026  
 **Target:** an existing, work-in-progress Salesforce Hub application; not a greenfield rewrite.  
 **Purpose:** give a completely new coding agent enough context to reproduce the prototype almost identically, then replace its simulated behavior with secure, real integrations.
 
@@ -217,62 +217,62 @@ Add contract tests with fake connector responses and controlled time/IDs. Produc
 
 # Prompt 03 — Exact visual design system, shell, accessibility and reusable feedback
 
-Implement the reference design before page-specific logic. Use `reference/Salesforce_Hub_Mockup.html` and extracted CSS as exact measurements/reference, not a new style proposal. Reuse existing UI framework/theme by adding a cohesive token/component layer that matches. The Hub is an enterprise delivery workspace, not a landing page. It uses a navy left rail, white header and card-heavy light gray content. No photos, gradients, decorative hero art, extra marketing, whimsical icons or filler.
+Implement the reference design before page-specific logic. Use `reference/Salesforce_Hub_Mockup.html` and extracted CSS as exact measurements/reference, not a new style proposal. Reuse existing UI framework/theme by adding a cohesive token/component layer that matches. The Hub is an enterprise delivery workspace, not a landing page. It uses a deep navy left rail and page background, a dark slate header, and slightly elevated slate cards. Dark theme is the default on every page, including all forms, dialogs and table surfaces. This owner-approved revision supersedes the earlier light theme; do not recreate white header bars or white cards. Preserve geometry, behavioral labels and workflow semantics. No photos, gradients, decorative hero art, extra marketing, whimsical icons or filler.
 
 ## Design tokens (exact reference)
 
 | Token / usage | Value |
 |---|---|
 | Font family | Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif |
-| Base/ink/background | 15px; #18263b; #f4f6f9 |
-| Muted/subtle/divider | #64748b / #94a3b8 / #e1e6ee |
-| Primary / light | #1466d8 / #eaf2ff |
-| Panel / navigation | #ffffff / #132238 |
-| Success ink/bg | #167a55 / #e7f6ef |
-| Amber ink/bg | #ad6b14 / #fff5df |
-| Error ink/bg | #b94043 / #fcebec |
-| Purple pill ink/bg | #7652a9 / #f0eafb |
-| Blue pill ink/bg | #215fba / #e8f1ff |
-| Neutral pill ink/bg | #52647a / #edf1f6 |
-| Ticket key / title / secondary metadata | #1466d8 / #28394e / #8291a3 |
-| Table header / row divider | #f7f9fc, text #67768a / #e9edf3 |
-| Table hover / selected | #f0f6ff |
+| Base/ink/background | 15px; #e7edf6; #0e1623 |
+| Muted/subtle/divider | #a4b3c8 / #8698b0 / #34445a |
+| Primary / light | action #2868cf; readable accent/link #87b8ff; tinted surface #223a5a |
+| Panel / navigation | card #1b293b / sidebar #101b2c / header #172438 / recessed surface #142235 |
+| Success ink/bg | #79d8aa / #183d34 |
+| Amber ink/bg | #f6c071 / #443522 |
+| Error ink/bg | #ffa0a4 / #482c36 |
+| Purple pill ink/bg | #cfb1ff / #392e50 |
+| Blue pill ink/bg | #a7ceff / #233d60 |
+| Neutral pill ink/bg | #bac8da / #2a374b |
+| Ticket key / title / secondary metadata | #87b8ff / #e0e9f4 / #9aadc4 |
+| Table header / row divider | #142235, text #aebcd0 / #304156 |
+| Table hover / selected | #253d5b |
 | Sidebar active | bg #29496f, white text, 3px inset left #70b3ff |
 | Sidebar normal / hover / section text | #b7c6da / #233750+white / #8196b0 |
 | Sidebar project selector | bg #1a2b43, border #36455b, mark #355675 & #dceeff |
-| Avatar | 31px round, bg #e2ebfa, ink #2c5b9a, 12px bold |
+| Avatar | 31px round, bg #294368, ink #b3d2ff, 12px bold |
 | Typographic hierarchy | h1 29px, -0.9px spacing, 1.15 line-height; h2 18px; h3 15px; card header h2 16px; normal text 14–15px; secondary 12–13px |
-| Card borders/radius/shadow | 1px #e1e6ee, 11px, 0 1px 2px #15283a06 |
+| Card borders/radius/shadow | 1px #34445a, 11px, 0 1px 2px #060c1866 |
 | Card padding/header | 20px content; 17px 20px header w/bottom border |
-| Primary button | bg/border #1466d8, white, hover #0757bf, shadow 0 2px 5px #1466d823 |
-| Secondary button | white, #2b405c ink, #d7dee9 border, hover #edf3fc |
-| Danger outline button | white, #b94043 ink, #ecc9cc border |
+| Primary button | bg/border #2868cf, white, hover #205abc, shadow 0 2px 5px #0a14283d |
+| Secondary button | slate #24344a, #dce6f2 ink, #42536a border, hover #293c54 |
+| Danger outline button | dark #2a2433, #ffa0a4 ink, #7b4550 border |
 | Ghost | transparent background/border |
 | Button dimensions | 36px min height, 8px 13px padding, radius 7px, 13px/650, gap 8px; small 30px, 5px 9px, 12px; disabled opacity .4; icon 16px |
 | Pill | inline-flex 4px 8px padding, 5px radius, gap 5px, 12px/650, no wrap; color variants above; do not use rainbow chips |
-| Form | input min 37px, 9px 11px, radius 7px, border #d8e0ea, ink #24384e, 14px; focus #4289ec; label 13px #51647d; required * #b94043 |
-| Checkbox | 18×18px, accent #1466d8 |
-| Table | width 100%, collapse borders, header 12px/650, cells 13px, padding 13px 16px, horizontal scroll wrapper, no zebra default; clickable rows light blue hover |
-| Key/title stacked | 13px/700 blue ID, 14px/600 dark title wrapping; optional 12px secondary line |
+| Form | input min 37px, 9px 11px, radius 7px, bg #142235, border #41546e, ink #dce6f2, 14px; focus #79adff; label 13px #c0cee1; required * #ffa0a4; placeholder #8d9fb8; native dark controls |
+| Checkbox | 18×18px, accent #2868cf; native dark scheme |
+| Table | width 100%, collapse borders, header 12px/650, cells 13px, padding 13px 16px, horizontal scroll wrapper, no zebra default; clickable rows dark blue hover #253d5b |
+| Key/title stacked | 13px/700 blue ID, 14px/600 light title wrapping; optional 12px secondary line |
 | Metric | 4 columns gap 15px, padding 16px, 34px/700 number, 13px muted label, 12px supporting label; icon 36px square 9px radius |
-| Metric icon blue | bg #edf4ff, border #d9e7fa, primary |
-| Metric icon green | bg #e7f6ef, border #d6ecdf, success |
-| Metric icon amber | bg #fff5df, border #f6e8bc, amber |
-| Metric icon purple | bg #f2edfd, border #e7dcfa, #805bb6 |
-| Notice blue | bg #edf5ff, border #cedff8, ink #315a90 |
-| Notice amber | bg #fff8e9, border #f5e2b8, ink #996420 |
-| Notice green | bg #eaf7f0, border #cde8d8, ink #246c4c |
-| Notice red | bg #fff0f0, border #efd1d1, ink #a53e40 |
+| Metric icon blue | bg #233d60, border #365783, accent #87b8ff |
+| Metric icon green | bg #183d34, border #315e4f, #79d8aa |
+| Metric icon amber | bg #443522, border #745a35, #f6c071 |
+| Metric icon purple | bg #392e50, border #594575, #cfb1ff |
+| Notice blue | bg #203752, border #3b6089, ink #b2d4ff |
+| Notice amber | bg #3d3021, border #745833, ink #f6c071 |
+| Notice green | bg #1a3a32, border #356352, ink #91e2bd |
+| Notice red | bg #412a34, border #754550, ink #ffb2b4 |
 | Notice size | 13px 16px, radius 8px, icon 18px, 13px/1.45 |
-| Modal overlay | #0b172a88, blur 2px, padding 18px, centered |
-| Modal | white, width min(640px,100%), max-height 90vh internal scroll, radius 13px, shadow 0 20px 60px #09142755; head 21px 23px, h2 20px, body 22px 23px, footer 15px 23px right aligned |
-| Toast | fixed bottom 22px/right 25px, max min(360px,100%-50px), bg #1b334e white, shadow 0 8px 30px #10203c33, radius 8px, padding 14px 18px, 14px, gap 10px; reference 3.3 sec dismissal |
-| Timeline/checks | done #219b73, current #1d70df, pending #e9eef5; green connector #83c8b0; 30px circles, white 3px border; pending gray, bad red, success green |
-| Wizard stepbar | flex equal steps min 115px, 3px lower line; pending #e0e6ef, active #1466d8, done #329a77; circles 25px, active blue white, done #e5f6ee/#247959 |
-| Matrix cell | 40px×26px radius 5px; present #e7f6ef/#16835e green check; test failed #fae9e9/#b94043 red X; none #f1f4f7/#a2adba dash |
-| Code preview | #17263c bg, #d0e5ff text, monospace 13px/1.7, radius 8px, 16px padding |
+| Modal overlay | #070c16b8, blur 2px, padding 18px, centered |
+| Modal | dark #1c2b40, border #34445a, width min(640px,100%), max-height 90vh internal scroll, radius 13px, shadow 0 20px 60px #050a12aa; head 21px 23px, h2 20px, body 22px 23px, footer 15px 23px right aligned |
+| Toast | fixed bottom 22px/right 25px, max min(360px,100%-50px), bg #253b56 white, border #49627e, shadow 0 8px 30px #050a1299, radius 8px, padding 14px 18px, 14px, gap 10px; reference 3.3 sec dismissal |
+| Timeline/checks | done #217d61, current #2868cf, pending #2b394e; green connector #438a73; 30px circles, slate 3px border; pending gray, bad red, success green |
+| Wizard stepbar | flex equal steps min 115px, 3px lower line; pending #40516a, active #2868cf, done #3b997a; circles 25px, active blue white, done #183d34/#79d8aa |
+| Matrix cell | 40px×26px radius 5px; present #183d34/#79d8aa green check; test failed #482c36/#ffa0a4 red X; none #273549/#a6b7ce dash |
+| Code preview | #0d1829 bg, #d0e5ff text, monospace 13px/1.7, radius 8px, 16px padding |
 
-Match the remainder of the original CSS in `reference/mockup.css`, including notices, input errors, activity icons, project settings controls, responsiveness, gutters, row alignments and text wrapping. Use consistent icons (thin 1.7px-stroke rounded cloud, grid, file, branch, PR, check, upload, package, matrix, history, plug, settings, search, chevron, info, alert, user, plus, code, external, clock, refresh, shield, X, bell). Avoid generic emoji.
+Separate the saturated primary action color from lighter link/active text accents. Keep WCAG AA normal-text contrast (at least 4.5:1); check actual foreground/background pairs, including muted text, disabled/readonly contexts, form placeholders and semantic pills. Avoid bright white content surfaces; white text on blue buttons is intentional. Match the remainder of the original CSS in `reference/mockup.css`, including notices, input errors, activity icons, project settings controls, responsiveness, gutters, row alignments and text wrapping. Use consistent icons (thin 1.7px-stroke rounded cloud, grid, file, branch, PR, check, upload, package, matrix, history, plug, settings, search, chevron, info, alert, user, plus, code, external, clock, refresh, shield, X, bell). Avoid generic emoji.
 
 ## Layout and routes
 
@@ -282,7 +282,7 @@ Desktop app grid sidebar 238px + remaining fluid. Sidebar sticky full viewport, 
 - ADMINISTRATION: Activity (history); Integrations (plug); Project Settings (gear). Restrict admin mutations by permission (visible read-only if appropriate).
 Bottom rail: meaningful integration status dot and text. Demo exact “Demo integrations online”, “Interactive prototype / No live systems connected.” Live actual aggregate state and last sync; no fake health.
 
-Topbar white sticky 68px, horizontal padding 30px, breadcrumb CRM Delivery / current page (ticket key when detail). Search button “Search work items” with shortcut ⌘ K (Ctrl+K on other platforms), notification bell, AB avatar and role dropdown in demo. In live, authorized role view and identity; dropdown cannot alter permissions. Keyboard Escape closes modal/drawer; background cannot scroll while modal in use, focus trap and restore. Breadcrumb/navigation preserve context and expected scroll; logo/project selector useful only where actual routing exists. Main max-width 1500px centered, padding 28px 30px 45px. Page heading title/subtitle and right aligned action buttons. Section whitespace generally 20px; two columns left 1.75fr, right min 280px/1fr gap 20px; work detail 1.8fr/1fr; stack gap 18px. Right summary sticky top 90px.
+Topbar dark slate (#172438) sticky 68px, horizontal padding 30px, breadcrumb CRM Delivery / current page (ticket key when detail). Search button “Search work items” with shortcut ⌘ K (Ctrl+K on other platforms), notification bell, AB avatar and role dropdown in demo. In live, authorized role view and identity; dropdown cannot alter permissions. Keyboard Escape closes modal/drawer; background cannot scroll while modal in use, focus trap and restore. Breadcrumb/navigation preserve context and expected scroll; logo/project selector useful only where actual routing exists. Main max-width 1500px centered, padding 28px 30px 45px. Page heading title/subtitle and right aligned action buttons. Section whitespace generally 20px; two columns left 1.75fr, right min 280px/1fr gap 20px; work detail 1.8fr/1fr; stack gap 18px. Right summary sticky top 90px.
 
 Responsive: ≤1150px sidebar 215px, content padding 24px 22px, collapse two-col/detail to 1 column, summary not sticky. ≤800px sidebar hidden by default with hamburger drawer 240px and overlay, header 60px/12px padding, hide breadcrumb project and search text/shortcut/avatar if space limited, content 20px 14px, h1 25px, headings/actions wrap, metrics/pipeline 2 columns, card padding 15px, forms stack, tables scroll horizontally (do not cause viewport overflow). ≤650px Jira type grid 2 columns, issue creation form 1 column, modal context grid 2 columns, compact field rule rows. Honor touch targets and keyboard navigation while matching sizes. Page-scoped table empties with icon + useful instruction. Do not invent alternate route layouts.
 
@@ -292,7 +292,7 @@ Build Button, Pill, Notice, Card/CardHeader, MetricCard, TicketKeyTitle, DataTab
 
 Global feedback additions: preserve reference dark toast style; severity-specific icon/accent (green success, red failure, amber blocked, blue info). Use accessible status/alert live region. Toasts dismiss automatically (success ~3.3–5 seconds), longer for error or until dismiss; failure is persistent inline also. Disable submit while pending and label “Creating…”, “Validating…”, “Deploying…” etc. Loading skeletons match cards/rows; never render 0 or Pass while loading. Empty, permission denied, not connected, rate limit, stale/check failed, unknown/partial states must have inline explanation and safe action. Error form fields have inline validation and preserved draft. No error-only toast that vanishes and leaves user without recovery. Prompt 14 specifies notification catalog.
 
-**Acceptance:** reproduce shell, dashboard and any existing route from reference screenshot with exact visual components. Write style tokens/story examples and screenshot comparison tests; document any unavoidable stack-specific differences rather than change intent. No full functionality yet, no live provider actions.
+**Acceptance:** reproduce the dark shell, dashboard and all existing routes with exact visual components. Verify dark header, cards, table headers, inputs, modals, selected/hover rows, pills and notices on desktop and mobile; no white surface regressions. Confirm text contrast and add theme ledger evidence (THEME-001 through THEME-006). Write style tokens/story examples and screenshot comparison tests; document any unavoidable stack-specific differences rather than change intent. No full functionality yet, no live provider actions.
 
 ---
 
@@ -301,7 +301,7 @@ Global feedback additions: preserve reference dark toast style; severity-specifi
 **Run after 00–03.** Read original HTML functions `integrations`, `integrationModal`, `settings`, `jiraSettingsCard` and the exact CSS. Implement these actual configuration screens first so all subsequent pages consume a project configuration, not constants embedded in components.
 
 ## Integrations screen
-- Sidebar ADMIN / Integrations. Heading **Integrations**, explanatory subtitle “Native systems remain independently usable. All connections here are simulated.” White card **Connected tools**, right badge “Demo only” blue in demo; in live show connection health, not Demo only. Rows in order Jira, GitHub, Salesforce, VS Code. Square 38px lightly tinted initial mark J, GH, SF, VS (reference colors), provider name in bold, one-line description, detail below, right green “Simulated” pill and outlined small **Inspect**. Row separators; retain generous padding. Jira: CRM Delivery, tickets/workflow/versions; GitHub: crm-salesforce, branches/PRs/Actions; Salesforce: Dev, QA, UAT, Production; VS Code: external local IDE. The source reference controls the literal row copy and marks.
+- Sidebar ADMIN / Integrations. Heading **Integrations**, explanatory subtitle “Native systems remain independently usable. All connections here are simulated.” Dark slate card **Connected tools**, right badge “Demo only” blue in demo; in live show connection health, not Demo only. Rows in order Jira, GitHub, Salesforce, VS Code. Square 38px dark blue tinted initial mark J, GH, SF, VS (reference colors), provider name in bold, one-line description, detail below, right green “Simulated” pill and outlined small **Inspect**. Row separators; retain generous padding. Jira: CRM Delivery, tickets/workflow/versions; GitHub: crm-salesforce, branches/PRs/Actions; Salesforce: Dev, QA, UAT, Production; VS Code: external local IDE. The source reference controls the literal row copy and marks.
 - Inspect modal: name, source of truth, sync direction/mode, authentication, information notice. In demo authentication “Not configured”, blue “Simulated” indicator, no real credentials/operations. Close secondary. In live show connected account or installation identifier, scopes (names only), authorized project/repository/org alias, last successful read, last sync, event delivery health, permission test results, expiry/reconnect status and owner. Never display token material. Preserve same card/modal design.
 - Extend screen consistently with **Organization integrations** (service connections administered by authorized admins) and **My connected accounts** (personal delegated connections, no PAT requirement). Connect / authorize only where configured; Test connection; Reconnect; Disconnect with impact and confirmation; Inspect read-only. Do not confuse a provider connection with authorized user permissions. SSO user mapping verification, connection status green Connected, amber Needs attention/Expired, red Error/Revoked, neutral Not connected, blue Connecting. Testing a connection is a read-only least-privilege probe, display what passed and what failed. OAuth cancellation returns to the existing screen without fake success or leaking tokens. Show notification after success, inline error and actionable reconnect after failure. Webhook subscription setup, verified deliveries, health and reconciliation go through backend, not direct browser requests. VS Code is not a hosted integration and needs no secrets.
 - When not configured, pages render real “Connect Jira/GitHub/Salesforce” link to this screen and explain affected actions. Read-only views must not become indiscriminately unavailable when one connector fails.
@@ -354,7 +354,7 @@ Read original `backlog`, backlog detail/claim/return/refinement functions and Ji
 - **Mark ready** only authorized refinement role and configured transition, not bypassing blockers. Modal review notice and checkbox confirmation, Cancel/Confirm ready; save readiness/dependency evidence in mapping and native workflow; update row and toast. Deny with unmet dependency reason, show dependency link; do not create false QA evidence.
 
 ## Create Jira ticket from backlog
-Exact source modal **Create Jira ticket**, subtitle “New work item · simulated Jira integration” in demo. Context grid three light bordered tiles Project CRM Delivery (SF), Reporter Austin Barthel/current identity, Initial status badge amber Needs refinement or green Ready to pull, recalculated by type. Live use project override only if project settings explicitly permit. 
+Exact source modal **Create Jira ticket**, subtitle “New work item · simulated Jira integration” in demo. Context grid three dark inset bordered tiles Project CRM Delivery (SF), Reporter Austin Barthel/current identity, Initial status badge amber Needs refinement or green Ready to pull, recalculated by type. Live use project override only if project settings explicitly permit. 
 - Type dropdown includes enabled types only. Default from settings. Summary required full-width with placeholder “Briefly describe the work,” max 255 in demo and provider constraint in live; visible red asterisk. Dynamic two-column grid, textarea/full-width fields span both, small fields split columns and stack mobile. Description multiline seeded template; Acceptance criteria textarea (one verifiable criterion/line); Priority select; Story points nonnegative numeric; Epic/parent native picker (demo text); Labels comma-separated; Dependency choose active work item (provider-supported issue links, cycle checks); Planned metadata / files textarea one component/path per line; bug Steps to reproduce, Expected result, Actual result. Use exact reference labels/help/placeholder and field visibility. Required field asterisk red; hidden fields truly excluded from payload and keyboard focus; optional fields no validation except type/format when entered. Summary never hidden. 
 - Changing issue type applies its configured visibility/requirements/defaults; preserves independently typed description, but if unchanged old template use new one; reset priority to new type default when changing intentionally (show if value changes); retain nonhidden values/drafts safely. Show initial status updates; configuration-version conflict handled explicitly.
 - Footer **Cancel** secondary, **Create ticket** primary. On invalid form focus first error, mark inline with red notice and toast, preserve inputs. Check trim summary, max length, required fields, unchanged required description template, AC lines, valid priority/options/IDs, points >=0 and null versus 0, dependencies within allowed project and no cycles, bug values. Trim labels, split by comma; AC/planned files split nonempty lines; sanitize/escape all display. Translate rich text into provider format; use native metadata-required fields even if not in demo. Submit only permitted fields; append approved unmapped content to agreed description or Hub extension. No arbitrary markup execution.
@@ -437,7 +437,7 @@ Read `pullRequests` and review/QA deployment modal handlers. GitHub controls rev
 # Prompt 10 — Testing workspace (QA and UAT)
 
 Read `testing`, test modal, return-to-development handlers and fixture. This is explicit human approval, not just automated CI.
-- Heading **Testing workspace**, reference subtitle; right secondary **Promotion center**. Two vertically stacked white cards QA queue and UAT queue, counts and blue environment pill QA · Partial copy / UAT · Full copy. Table Work item | Result | Evidence | Action. Work item key/title; result Ready/pending neutral, Passed green, Failed red; evidence Recorded / Defect reported / Approved / Pending, backed by actual signoff. Blue small **Run tests** for actionable ready; secondary **Resolve** for failed and **View item** for passed; empty states. Queues based on actual applicable deployment and actor authorization. 
+- Heading **Testing workspace**, reference subtitle; right secondary **Promotion center**. Two vertically stacked dark slate cards QA queue and UAT queue, counts and blue environment pill QA · Partial copy / UAT · Full copy. Table Work item | Result | Evidence | Action. Work item key/title; result Ready/pending neutral, Passed green, Failed red; evidence Recorded / Defect reported / Approved / Pending, backed by actual signoff. Blue small **Run tests** for actionable ready; secondary **Resolve** for failed and **View item** for passed; empty states. Queues based on actual applicable deployment and actor authorization. 
 - **Run QA tests** / **Run UAT tests** modal heading, blue environment badge and item context. Display deployed revision/manifest and test evidence requirement, ticket acceptance criteria as unchecked boxes by default (fallback generic approved checklist only if no criteria). Notes textarea with placeholder; no fabricated evidence or assumed pass. Cancel secondary / **Fail testing** red outline / **Pass testing** blue. Pass disabled until all required criteria checked (and required notes/attachments if configured). Fail requires meaningful failure notes and unmet criterion, optional Jira defect linkage/authorized create as appropriate. Don't modify test history silently.
 - On pass verify deployed exact approved revision still present / no new candidate invalidated, eligible environment, actor role, required evidence; persist QA or UAT result, reviewer ID/time, selected criteria, notes and evidence refs, deployment ID/revision. Jira QA Passed or Ready for Release only after required signoff and actual transition; update queues and notifications. QA approval enables Promotions eligibility, UAT approval release eligibility. 
 - On fail persist failed signoff and notes, set red failure status & block dependents; retain actual presence in environment, do not remove deployment evidence. Notify developer and relevant leads with **View test result**. Offer **Return to development** from next action: modal shows failure and notes, explains reset of current approval/validation, Cancel/Confirm primary. Transition Jira to In Development (configured), retain branch/past deployment/test evidence. New PR/revision invalidates relevant approvals and requires redeploy and retest. If a shared environment changes, use candidate-specific evidence and freshness/dependency policy; don't reapprove blindly.
@@ -451,10 +451,10 @@ Read `testing`, test modal, return-to-development handlers and fixture. This is 
 Read `promotions`, all promotion step and scope helper functions; fixture Demo scenario “Promote SF-124 & SF-125 to UAT.” **This is the key safety requirement: do not merge all of QA into UAT.** Selected features promoted from the current UAT baseline, with exact reviewed candidate scope and prerequisite checks. Include excluded-ticket evidence. See Prompt 02 for durable operations; process in background, survive refresh/navigation.
 
 ## Wizard shared appearance
-Page heading **New promotion** or **Promotion [ID]**; subtitle QA → UAT, status in-progress blue, failure red, completion green. Five horizontal numbered circle steps Select scope / Review scope / Validate & approve / Deployment / Complete; active blue, complete green check, future gray. Left white step card, right sticky **Promotion scope** card showing selected work items count, unique metadata components count, Known unmet dependencies (0 green, >0 red), Target UAT, selected ticket rows and amber dependency section. Keep selections across steps; edit only before approval; revalidate on any scope/base change. Mobile stack summary, step bar scroll/wrap.
+Page heading **New promotion** or **Promotion [ID]**; subtitle QA → UAT, status in-progress blue, failure red, completion green. Five horizontal numbered circle steps Select scope / Review scope / Validate & approve / Deployment / Complete; active blue, complete green check, future gray. Left dark slate step card, right sticky **Promotion scope** card showing selected work items count, unique metadata components count, Known unmet dependencies (0 green, >0 red), Target UAT, selected ticket rows and amber dependency section. Keep selections across steps; edit only before approval; revalidate on any scope/base change. Mobile stack summary, step bar scroll/wrap.
 
 ### Step 1: Select scope
-**Select QA-approved work items** with line “Only selected changes will be applied to the current UAT baseline.” Blue **QA to UAT** pill. Table checkbox | Work item | Status | Dependency. Demo lists non-released work; only QA passed and not blocked/failed selectable, already-UAT/released or inactive ineligible with reason. Selected row light blue. Links open detail without losing selection. Notice excluded work stays QA. **Prepare promotion** primary allowed only nonempty scope and precomputed dependency closure satisfied. Scope summary updates immediately. Show unmet required item, affected item and reason; offer add eligible dependency or remove dependent (never auto-select hidden items). 
+**Select QA-approved work items** with line “Only selected changes will be applied to the current UAT baseline.” Blue **QA to UAT** pill. Table checkbox | Work item | Status | Dependency. Demo lists non-released work; only QA passed and not blocked/failed selectable, already-UAT/released or inactive ineligible with reason. Selected row dark blue (#253d5b). Links open detail without losing selection. Notice excluded work stays QA. **Prepare promotion** primary allowed only nonempty scope and precomputed dependency closure satisfied. Scope summary updates immediately. Show unmet required item, affected item and reason; offer add eligible dependency or remove dependent (never auto-select hidden items). 
 - SF-125 depends on SF-124; demo select both and show zero unmet, if SF-125 alone and SF-124 not UAT compatible, show red unresolved count, block next; if SF-124 already compatible in UAT allow with verified proof. Include indirect deps and cycle handling, known metadata references, feature ordering. A selected QA-approved issue cannot include an excluded source change just because same file changed.
 ### Step 2: Review scope / preflight
 **Preflight & change scope**; green Ready only once actual preflight done. Checklist QA approvals bound to source revisions, known dependencies satisfied, no excluded commits/metadata, UAT baseline pinned, no competing deploy/operation. Show repository/target SHA and selected metadata list by issue, overlap/conflict detection (demo SF-125 permission-set overlap amber), actual unique count. Diff summary and native compare links. Candidate branch `promotion/uat/[promotion-id]` from exact UAT baseline, not QA. Apply only selected approved commits or synthesized approved metadata patches in topological order. Verify resulting diff against selected manifests. If shared metadata cannot be isolated cleanly, stop with conflict list and safe resolution workflow (candidate branch in VS Code/GitHub, scope impact review, new QA evidence if changed behavior). Never auto-resolve FlexiPage/Profile/PermissionSet/Flow overlap by choosing whole file. No cherry-picking a merge commit blindly; reconstruct provenance from stored commit/diff manifest and reviewed feature revision. Check destructive changes and destructive dependency impact.
@@ -516,7 +516,7 @@ Heading **Environment matrix** / source subtitle. Card **Feature presence by env
 Read `activity`, `activityList`, `toast`, exact source toasts (inventory included). Build durable read models and accessible notifications in addition to transient reference dark toast.
 - Page **Activity & audit trail**, source subtitle. Card **Delivery activity** right blue number events. Chronological activity rows circular colored icon, bold summary, muted detail and timestamp; time localized with exact timestamp on detail, actor/role and evidence links. Filters project, work item, event/environment, outcome and date; keep same input styling. Activity tab restricted to ticket, dashboard latest four and detail latest three. Audit logs canonical immutable/append-only within retention policy; distinguish events and notifications; no secrets, raw tokens, sensitive payloads, raw PII beyond authorized scope; project/team RBAC. Include correlation ID, provider/operation/actor ID, action, timestamp, input/candidate hash, outcome and evidence references. Provider bot account vs initiating user explicit.
 - Bell in topbar opens inbox with unread count (red/blue restrained dot), popover or drawer styled as reference cards. Unread/all filter, rows severity icon + summary, related key/env/time, CTA deep link, mark read/all read, close. Keyboard accessible/focus trap where modal. Persist per-user read state; no unread change merely by rerender, same event not duplicated. Notify actual initiator + affected owners/reviewers/testers/release managers/admin based on subscriptions/role and permissions. In-app first; optional external channel later only via explicit config. Allow preferences for informational events, not suppress operational/security-critical alerts required by policy. 
-- Toast reference dark #1b334e (see exact CSS) bottom right, icon left, white text, border-radius, subtle shadow; success green check, error red X, blocked amber triangle, information blue circle. Reference shows universal check icon: keep placement but fix semantic severity. On success toast only once durable action confirmed; asynchronous start/queued blue info vs complete green; errors include helpful next step and inline persistent status, toast long enough; no “success” when partial. Show distinct progress, delayed/unknown, retry queued, and reconciliation complete notifications. Do not spam per webhook/check run; group noisy updates. 
+- Toast reference dark #253b56 (see exact CSS) bottom right, icon left, white text, border-radius, subtle shadow; success green check, error red X, blocked amber triangle, information blue circle. Reference shows universal check icon: keep placement but fix semantic severity. On success toast only once durable action confirmed; asynchronous start/queued blue info vs complete green; errors include helpful next step and inline persistent status, toast long enough; no “success” when partial. Show distinct progress, delayed/unknown, retry queued, and reconciliation complete notifications. Do not spam per webhook/check run; group noisy updates. 
 - Notification contract below: templates use actual IDs, project, env, provider details; text below is minimum. Every mutation emits audit start/outcome and relevant notification even if async. All errors also log sanitized diagnostics with correlation ID. Actual provider error message summarized safely; avoid leaking secrets or internals.
  
 | Action/event | Success (green unless stated) | Failure / blocker | Destination / recipient |

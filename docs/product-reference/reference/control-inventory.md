@@ -22,6 +22,10 @@ Automatically extracted from **mockup.js** (line numbers refer to the bundled st
 - html-textarea: 6
 - disabledBtn: 3
 
+## Dark theme revision 3
+
+The original UI anchors and IDs remain stable. The current CSS darkens the shell, header, card surfaces, controls, tables, dialogs, pills, notices and status indicators; see the six THEME requirements in the ledger and Prompt 03. Only styling changed, not interaction semantics.
+
 ## Exact UI calls and markup anchors
 
 | ID | JS line | Area | Type | Expression / opening tag |

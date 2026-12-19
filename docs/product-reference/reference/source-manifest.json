@@ -1,8 +1,8 @@
 {
   "reference": "Salesforce_Hub_Mockup.html",
-  "revision": 2,
-  "sha256": "a278fef06035e11441c993fd6191f4d8355baf457470481e4e3fbba46388818f",
-  "sourceBytes": 116224,
+  "revision": 3,
+  "sha256": "ddac993cab4976a33366bb2b8af4fd16dec9b9c82fd7c22a6c434949d873ccf0",
+  "sourceBytes": 116723,
   "inventoryAnchors": 502,
   "inventoryCategories": {
     "state-definition": 10,
@@ -23,5 +23,7 @@
     "html-textarea": 6,
     "disabledBtn": 3
   },
-  "individualPrompts": 17
+  "individualPrompts": 17,
+  "theme": "Dark slate (default)",
+  "themeTraceabilityRows": 6
 }
